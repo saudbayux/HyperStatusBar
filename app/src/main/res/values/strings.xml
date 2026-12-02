@@ -96,6 +96,7 @@
 
     <string name="section_status_bar">状态栏管控</string>
     <string name="sb_enable">启用状态栏管控</string>
+    <string name="sb_tile_label">状态栏管控</string>
     <string name="sb_enable_summary">按应用隐藏状态栏的左侧通知区、右侧时钟区，或整条</string>
     <string name="sb_mode">生效范围</string>
     <string name="sb_mode_off">全部应用</string>
