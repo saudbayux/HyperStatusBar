@@ -204,11 +204,6 @@ internal object PrivacyHooks {
                     if (!normalized.contentEquals(types)) {
                         writeField(fMiuiType, promptInfo, normalized)
                     }
-                    if (allZero(normalized)) {
-                        // 全部类型都被隐藏：把提示信息整体置空。
-                        // 所有消费方收到 null 后会自行隐藏，不会残留空胶囊。
-                        writeField(fPromptInfo, controller, null)
-                    }
                 }
             }
         }
@@ -247,13 +242,6 @@ internal object PrivacyHooks {
             }
         }
         return normalized
-    }
-
-    private fun allZero(types: IntArray): Boolean {
-        for (value in types) {
-            if (value != 0) return false
-        }
-        return true
     }
 
     private fun info(module: XposedModule, message: String) {

@@ -525,10 +525,10 @@ internal object StatusBarHooks {
         if (view == null) return
         val marked = current?.get()
         if (hide) {
-            if (marked !== view) {
+            if (view.visibility != View.GONE) {
                 view.visibility = View.GONE
-                update(WeakReference(view))
             }
+            update(WeakReference(view))
         } else if (marked === view) {
             // 只还原我们自己藏起来的那个，避免把 MIUI 主动隐藏的视图点亮。
             view.visibility = View.VISIBLE
